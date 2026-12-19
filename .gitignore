@@ -1,0 +1,16 @@
+# build output (shipped only in the release ZIP)
+*.zip
+*.dll
+*.exe
+# never in the repo: ROMs, cached states, logs
+*.sfc
+*.smc
+*.state
+FL27-Muenzwurf-Daten/
+muenzwurf.ini
+*.log
+*.jsonl
+# local
+Thumbs.db
+desktop.ini
+.vscode/

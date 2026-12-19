@@ -1,0 +1,4 @@
+*.bat text eol=crlf
+*.patch -text
+*.dll binary
+*.exe binary

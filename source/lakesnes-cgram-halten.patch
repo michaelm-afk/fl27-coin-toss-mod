@@ -1,0 +1,35 @@
+--- snes/ppu.c.orig	2026-12-19 00:16:26.888620500 +0100
++++ snes/ppu.c	2026-12-19 00:16:39.556426700 +0100
+@@ -6,6 +6,10 @@
+ #include <stdbool.h>
+ 
+ #include "ppu.h"
++
++// FL27-Muenzwurf: CGRAM-Eintraege, die der Emulator-Nutzer festhaelt (0 = frei)
++uint8_t ppuHalte[0x100];
++uint16_t ppuHalteWert[0x100];
+ #include "snes.h"
+ #include "statehandler.h"
+ 
+@@ -976,7 +980,9 @@
+       if(!ppu->cgramSecondWrite) {
+         ppu->cgramBuffer = val;
+       } else {
+-        ppu->cgram[ppu->cgramPointer++] = (val << 8) | ppu->cgramBuffer;
++        // FL27-Muenzwurf: gehaltene Farben (Trikots) bleiben auch bei Palettenschreibzugriffen der ROM
++        ppu->cgram[ppu->cgramPointer] = ppuHalte[ppu->cgramPointer] ? ppuHalteWert[ppu->cgramPointer] : (uint16_t)((val << 8) | ppu->cgramBuffer);
++        ppu->cgramPointer++;
+       }
+       ppu->cgramSecondWrite = !ppu->cgramSecondWrite;
+       break;
+--- snes/ppu.h.orig	2026-12-19 00:16:26.936606900 +0100
++++ snes/ppu.h	2026-12-19 00:16:39.557426700 +0100
+@@ -145,4 +145,8 @@
+ void ppu_putPixels(Ppu* ppu, uint8_t* pixels);
+ void ppu_setPixelOutputFormat(Ppu* ppu, int pixelOutputFormat);
+ 
++// FL27-Muenzwurf: festgehaltene CGRAM-Eintraege (siehe ppu.c)
++extern uint8_t ppuHalte[0x100];
++extern uint16_t ppuHalteWert[0x100];
++
+ #endif
