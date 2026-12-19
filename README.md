@@ -65,19 +65,3 @@ Made for SP Football Life 2027 v1.2 with the Sider that comes with it.
 MIT licence, see `LICENSE` (covers the mod's own files; LakeSnes and MinHook keep their own licences). No Konami, PES, SP Football Life
 or Nintendo/ROM files are included. Please credit michaelm-afk and link the original download.
 Developed with Claude Code (Anthropic).
-
----
-
-# Münzwurf-Mod 1.0.0 (Kurzfassung)
-
-Vor jedem Spiel hält FL bei der Aufstellung an, und die Münzwurf-Szene aus **deiner eigenen** ROM von *International Superstar Soccer* läuft.
-Du wählst mit dem Pad Kopf oder Zahl (hoch/runter, A). Wer in der Szene den Anstoß gewinnt, stößt in FL an; in der 2. Halbzeit das andere Team.
-Die Seiten stimmen mit der Szene überein. Die Kapitäne tragen die Trikotfarben der FL-Partie.
-
-- **ROM nicht enthalten.** Nur die europäische Fassung (PAL) von *International Superstar Soccer* (Datei und Prüfsumme siehe Tabelle oben). *ISS Deluxe* und US-Fassungen werden ignoriert.
-- Die ROM-Datei entweder in einen eigenen Ordner (z. B. `roms`) oder einfach in den FL-Hauptordner legen – Unterordner werden auch gefunden (bis 3 Ebenen tief), ZIP geht auch. Der Dateiname ist egal, erkannt wird die ROM an der Prüfsumme.
-- Ohne ROM spielt FL ganz normal.
-- Die ROM wird nur gelesen, nie verändert oder kopiert.
-- **Installieren:** Spiel und Sider schließen, ZIP ganz entpacken, **INSTALL.bat** doppelklicken. Die `sider.ini` wird vorher gesichert und byte-genau bearbeitet.
-- **Entfernen:** **UNINSTALL.bat** doppelklicken. Die ROM bleibt, wo sie ist.
-- Lizenz: MIT (`LICENSE`).
