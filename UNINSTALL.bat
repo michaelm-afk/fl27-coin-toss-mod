@@ -1,8 +1,8 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title Coin Toss Mod 1.0.0 - Uninstall
+title Coin Toss Mod 1.1.0 - Uninstall
 echo.
-echo  Coin Toss Mod 1.0.0 - uninstaller
+echo  Coin Toss Mod 1.1.0 - uninstaller
 echo  Changes only files inside your FL folder. The sider.ini backup is kept.
 echo.
 

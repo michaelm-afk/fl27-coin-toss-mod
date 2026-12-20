@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+* Fixed: the coin toss no longer interrupts the walk-out. If the game is still showing the pre-match entrance (this happens in some match modes), the coin toss now waits until it has finished.
+* Fixed: while the coin toss is on screen, your button presses no longer reach FL (pressing A or Start used to skip parts of the pre-match presentation).
+
 ## 1.0.0 (first public release)
 
 * Coin-toss scene from your own European *International Superstar Soccer* ROM (SNES) before every match.

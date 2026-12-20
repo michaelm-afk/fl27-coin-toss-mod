@@ -1,8 +1,8 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title Coin Toss Mod 1.0.0 - Install
+title Coin Toss Mod 1.1.0 - Install
 echo.
-echo  Coin Toss Mod 1.0.0 - installer
+echo  Coin Toss Mod 1.1.0 - installer
 echo  Made for SP Football Life 2027 v1.2. Changes only files inside your FL folder.
 echo.
 
