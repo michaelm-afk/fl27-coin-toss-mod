@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+* Fixed: after a goal, the team that conceded kicks off again, as in normal FL. Before, a goal in the 1st half was followed by a kick-off for the team the coin toss had chosen. The coin toss now only decides the kick-off at the start of each half (1st half: the coin, 2nd half: the other team). Extra time stays as FL sets it.
+* The log `FL27-Muenzwurf-Daten\fl27-dll.jsonl` now notes every kick-off (`anstoss`: period, reason, team).
+
 ## 1.1.0
 
 * Fixed: the coin toss no longer interrupts the walk-out. If the game is still showing the pre-match entrance (this happens in some match modes), the coin toss now waits until it has finished.

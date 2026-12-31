@@ -26,6 +26,7 @@
 #include <xinput.h>
 #include "MinHook.h"
 #include "muenzwurf_protokoll.h"
+#include "anstoss_regel.h"
 
 static uintptr_t base;
 static HMODULE selbst;
@@ -96,10 +97,11 @@ static int letztePeriode = -1;
 // Ablauf-Zustand der Partie (Byte +0x28, Haken 0x141fb4ad0): 14 = Einlauf/Praesentation, 15/16 = Einlauf vorbei, Anstoss folgt (Messung 19.12.)
 static volatile int ablaufStand = -1, ablaufHaken = 0; static void* volatile ablaufObj;
 
-static int anstossGemeldet[3];
+static AnstossSpur anstossSpur = {-1, -99, -1, 0, {0, 0, 0}}; // anstoss_regel.h
+static void anstossMeld(const char* ev, const char* z) { note(ev, z); }
 static void ablaufZeilenZurueck(void);
 static void neuePartie(void) { ereignisErledigt = 0; tausch = 0; anstossH1 = -1; zustand = Z_RUHE; anstossQuelle = nullptr; anstossZiel = nullptr; letztePeriode = -1;
-  anstossGemeldet[0] = anstossGemeldet[1] = anstossGemeldet[2] = 0; ablaufZeilenZurueck(); note("partie_neu"); }
+  anstossSpurNeu(&anstossSpur); ablaufZeilenZurueck(); note("partie_neu"); }
 
 // Seite des Nutzers: Spieleinstellungen *(*(0x143705e10)+0x50)+0x3f308, +0x2d+Pad: 1 = Heim, 2 = Gast, 0 = keine
 static int seiteVonPad0(void) {
@@ -141,14 +143,8 @@ static void hookKopie(void* ziel, void* quelle) {
       }
     }
     if (q[0] == 1 && zustand == Z_LAEUFT) InterlockedIncrement(&anstossWaehrendHalten);
-    int a = anstossH1;
-    if (q[0] == 1 && per <= 2 && a >= 0) { // Anstoss: 1. Halbzeit laut Wurf, 2. Halbzeit das andere Team
-      int soll = per <= 1 ? a : 1 - a, ist = q[1] & 0xff;
-      if ((ist == 0 || ist == 1) && ist != soll) {
-        ((unsigned char*)quelle)[4] = (unsigned char)soll;
-        if (!anstossGemeldet[per]) { anstossGemeldet[per] = 1; char z[64]; snprintf(z, sizeof z, "\"periode\":%d,\"team\":%d,\"statt\":%d", per, soll, ist); note("anstoss_gesetzt", z); }
-      }
-    }
+    // Anstoss: nur zu Beginn einer Halbzeit laut Muenze; nach einem Tor bleibt der Anstoss von FL (anstoss_regel.h)
+    anstossBehandeln(&anstossSpur, per, q[0], (unsigned char*)quelle + 4, anstossH1, anstossMeld);
   }
   origKopie(ziel, quelle);
 }

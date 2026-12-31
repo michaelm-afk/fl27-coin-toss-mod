@@ -1,4 +1,4 @@
-# Coin Toss Mod 1.1.0 for SP Football Life 2027
+# Coin Toss Mod 1.1.1 for SP Football Life 2027
 
 Before every match, after the walk-out, when the teams line up for kick-off, FL pauses and the coin-toss scene from **your own** copy of
 *International Superstar Soccer* (SNES) plays. Pick heads or tails with your pad (up/down, A).
